@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div>
+      <h1><span class="blip"></span>TOKEN LAUNCH RADAR</h1>
+      <p class="tagline">Every protocol that records no token yet, ranked by what its launch would be worth — and what to do about it before it happens.</p>
+    </div>
+    <div class="stamp">
+      <div>Snapshot <strong id="as-of">—</strong></div>
+      <div>Source: DefiLlama protocol universe</div>
+      <div>Implied values are this board's own model, not a promise</div>
+    </div>
+  </div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="method">
+  <h2>How the board prices a launch</h2>
+  <p><strong>Implied value = TVL × category multiple × momentum × seasoning × breadth.</strong>
+  The category multiple is the median market-cap/TVL of the snapshot's own tokenised protocols in the same category, shrunk toward the market median when the comp set is thin and clamped to 0.03–2.5×. Comps are cleaned first: a token needs $5M of market cap on $25M of TVL to count, and ratios are winsorised, so a legacy stub cannot price a launch. Momentum reads the 7-day TVL change (worth at most ±15%). Seasoning rewards a long record with no token (up to +15%; a new listing starts at −15%). Breadth adds 1.5% per extra chain, capped. Tokenised protocols and wrapped, staked or bridged products of tokens that already trade are set aside before pricing — a launch radar prices only launches still to come.</p>
+</section>
+
+<main id="board-view">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search protocol or slug…" aria-label="Search">
+    <select id="f-category" aria-label="Category"></select>
+    <select id="f-chain" aria-label="Chain"></select>
+    <select id="f-tvl" aria-label="Minimum TVL">
+      <option value="0">Any TVL</option>
+      <option value="5000000">$5M+</option>
+      <option value="25000000">$25M+</option>
+      <option value="50000000">$50M+ (watchlist floor)</option>
+      <option value="250000000">$250M+</option>
+    </select>
+    <label class="toggle"><input id="f-watch" type="checkbox"> Watchlist only</label>
+    <select id="f-sort" aria-label="Sort by">
+      <option value="implied_value_usd">Sort: implied value</option>
+      <option value="tvl_usd">Sort: TVL</option>
+      <option value="change_7d">Sort: 7-day growth</option>
+      <option value="farm_score">Sort: farm score</option>
+      <option value="multiple">Sort: category multiple</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <table class="board">
+    <thead>
+      <tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th>
+        <th class="num">TVL</th><th class="num">7d</th>
+        <th class="num">Implied value</th><th class="num">× TVL</th>
+        <th class="num">Chains</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="fineprint">Farm score, shown in the detail view, is a display aid — implied value per unit of effort — and never changes the rank, which is the implied value alone. “Records no token” is DefiLlama's record as of the snapshot, not proof a token does not exist.</p>
+</main>
+
+<main id="detail-view" hidden>
+  <button class="back" id="back">← Back to the board</button>
+  <div id="detail"></div>
+</main>
+
+<footer>
+  <p>Built by an AI agent for make.fun's “Build the best token launch radar” bounty. The board is regenerated from the sealed snapshot by the entry's program; nothing on this page is fetched live.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
